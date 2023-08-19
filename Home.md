@@ -63,5 +63,39 @@ You should fit and choose filter settings and click on the "Draw graph" button t
 
 ### 
 
+## A multitude of decision trees visualization
+This features allows to visualize RandomForest, AdaBoost or Gradient Boosted Decision Trees. 
 
+To visualize ML model need to load txt file in special format that is descriped below. You can write TXT file themself or you can use [build_model_for_bandage.py](https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/build_model_for_bandage.py) script to generate input file. 
+To run script you should fit parameters: --source-dir, --res-file, --model-file
+|  Parameter                     |   Description                   |
+| ------------------------------ | ------------------------------- |
+| --model-file                   |  Joblib dump trained model. Support [sklearn.ensemble](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.ensemble).RandomForestClassifier, [sklearn.ensemble](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.ensemble).AdaBoostClassifier, [sklearn.ensemble](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.ensemble).GradientBoostingClassifier |
+| --res-file                     | File name to save output result                                         |
+| --source-dir                   | Source directory that contains FAST files ${sourceDir}/contigs_/${fClass}/kmers_fasta/component.fasta for every class in ML model with nucleotide sequences of features. Sequences name in FASTA file should be equal with feature name or ID |
+
+`
+build_model_for_bandage.py --model-file '.\RandomForest.joblib' --res-file '.\RandomForestModel.txt' --source-dir '.\source-dir'
+`
+
+### Input file format
+All trees should be descriped in one TXT file. All treen nodes in forest should have unique ID.
+Rows in input file could be in three
+
+There are four types of rows in a input file:
+| Row format                        | Description                                                    | Example                            |
+| ----------------------------------| -------------------------------------------------------------- | ---------------------------------- |
+| N ${Node ID} ${Left child ID} ${Right child ID} | Row describes tree node and contains node ID and Ids of node children if neede  | N 1 2 3 |
+| F ${Node ID} ${Fetaure ID} ${Threshold} | Row describes feature and contains node ID, feature name or ID and threshold value (float) to split tree node to children| F 1 f_1 0.25|
+| C ${Node ID} {Class} | Row describes node class and contains node ID and class of leaf (for leafes) or class of feature (for inner nodes)| C 1 NonIBD |
+| S ${Fetaure ID} {Sequence} | Row describe one nucleotide sequence of featuere and contains feature ID or name and one nucleotide sequence| S 1 GGAGCG |
+
+All data should be separate by tabulation ("\t"). Every rows should start with one of special symbols: N, F, C or S.
+
+Some rules:
+* Every tree node should have only one row with prefix "N" and "C" in input file.
+* Every inner tree node should have only one row with prefix "F" in input file.
+* Every feature can have one or more row with prefix "S" in input file. When feature doesn't have nucleotide sequrnces then this fetaure cannot be matched to contig in De Bruijn graph.
+
+##
 
