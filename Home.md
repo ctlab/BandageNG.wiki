@@ -64,37 +64,49 @@ You should fit and choose filter settings and click on the "Draw graph" button t
 ### 
 
 ## A multitude of decision trees visualization
-This features allows to visualize RandomForest, AdaBoost or Gradient Boosted Decision Trees. If you use Decision Trees models based on features extracted from metagenomic dataset (for example, features extracted by [MetaFX](https://github.com/ctlab/metafx)), then it is possible to visualize Forest model due BandageNG. Also this implemetation of BandageNG support mapping features used in decision trees on the part of contigs in De Bruijn graph. To synchronized forest model and De Bruijn graph you should click on the "Map features to De Bruijn graph" button.
+The ability to visualize RandomForest, AdaBoost or Gradient Boosted Decision Trees was implemented. If you use Decision Trees models based on features extracted from metagenomic dataset (for example, features extracted by [MetaFX](https://github.com/ctlab/metafx)), then it is possible to visualize ensemble model due BandageNG. Also this implemetation of BandageNG support mapping features used in Decision Trees on the part of contigs in De Bruijn graph. 
 
-![otchet_2_11](https://github.com/ctlab/BandageNG/assets/26687347/f8b2b49d-5d72-42d9-9d09-1d9af95020da)
+### Mapping forest model on De Bruijn graph
+Mapping forest model on De Bruijn graph is implemented due colour schema: tree node and part of contig in graph have same colour when nucleotide sequences of tree node map on this part of contig.
+To synchronized Forest model and De Bruijn graph you should click on the "Map features to De Bruijn graph" button.
 
-This implemenation allow to visualize notes for every tree nodes: node ID, Class or custom notes. Choosing one node from forest all information (ID, Split rule description, class (of feature or class of leaf) and set of nucleotide sequences) was visualized.
+![otchet_2_5](https://github.com/ctlab/BandageNG/assets/26687347/a53b5b20-dd76-48d6-be1d-f09efacac2d2)
+
+### Information about tree nodes
+* This implemenation allows to visualize notes for every tree nodes: node ID, class or custom notes.
+* Choosing one node from forest all information (ID, splitting rule description, class (class of feature or class of leaf) and set of nucleotide sequences) was visualized.
  
 ![otchet_2_13](https://github.com/ctlab/BandageNG/assets/26687347/4419992d-e8d5-4494-a6ee-3d1597006d8a)
 
-This implemenation allow to choose one of colour schema: 
-1. uniform colour - all tree nodes have one uniform  colour
-2. class colour - tree nodes coloured according with their class. Node with one class have same colour and nodes with different classes have defiierent colour.
-3. BLAST hits (solid) - could be use only after mapping features to De Bruijn graph. Coloured tree nodes and part of contigs matched ont the nodes in random coloured.
-4. BLAST hits (class colours) - could be use only after mapping features to De Bruijn graph. Coloured tree nodes and part of contigs matched on the nodes acccourding with tree node class.
+### Colour schemas
+This implemenation allows to choose one of colour schema: 
+1. uniform colour - all tree nodes have one uniform colour
+2. class colour - tree nodes coloured according with their classes. Nodes with one class have same colour and nodes with different classes have different colours.
+3. BLAST hits (solid) - could be use only after mapping features on De Bruijn graph. Coloured tree nodes and matched part of contigs in same random colours.
+4. BLAST hits (class colours) - could be use only after mapping features to De Bruijn graph. Coloured tree nodes and matched part of contigs acccourding with tree node class.
 
 ![otchet_2_4](https://github.com/ctlab/BandageNG/assets/26687347/e79b47d8-8f8b-4b41-9755-e392e83d3980)
 
-To visualize ML model need to load txt file in special format that is descriped below. You can write TXT file themself or you can use [build_model_for_bandage.py](https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/build_model_for_bandage.py) script to generate input file. 
+### Load ML forest model
+To visualize ML model need to load input txt file in special format that is described below. 
+
+![otchet_2_1](https://github.com/ctlab/BandageNG/assets/26687347/7345fd19-bfe7-4d11-a7eb-a9a8284f92da)
+
+### Generate input file
+You can write TXT file themself or you can use [build_model_for_bandage.py](https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/build_model_for_bandage.py) script to generate input file. 
 To run script you should fit parameters: --source-dir, --res-file, --model-file
 |  Parameter                     |   Description                   |
 | ------------------------------ | ------------------------------- |
 | --model-file                   |  Joblib dump trained model. Support [sklearn.ensemble](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.ensemble).RandomForestClassifier, [sklearn.ensemble](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.ensemble).AdaBoostClassifier, [sklearn.ensemble](https://scikit-learn.org/stable/modules/classes.html#module-sklearn.ensemble).GradientBoostingClassifier |
 | --res-file                     | File name to save output result                                         |
-| --source-dir                   | Source directory that contains FAST files ${sourceDir}/contigs_/${fClass}/kmers_fasta/component.fasta for every class in ML model with nucleotide sequences of features. Sequences name in FASTA file should be equal with feature name or ID |
+| --source-dir                   | Source directory that contains FAST files ${sourceDir}/contigs_/${class}/kmers_fasta/component.fasta for every class in ML model with nucleotide sequences of features. Sequences name in FASTA file should be equal with feature name or ID |
 
 `
 build_model_for_bandage.py --model-file '.\RandomForest.joblib' --res-file '.\RandomForestModel.txt' --source-dir '.\source-dir'
 `
 
 ### Input file format
-All trees should be descriped in one TXT file. All treen nodes in forest should have unique ID.
-Rows in input file could be in three
+All trees should be described in one TXT file. All tree nodes in Forest model should have unique ID. All data should be separate by tabulation ("\t"). Every rows should start with one of special symbols: N, F, C or S.
 
 There are four types of rows in a input file:
 | Row format                        | Description                                                    | Example                            |
@@ -103,8 +115,6 @@ There are four types of rows in a input file:
 | F ${Node ID} ${Fetaure ID} ${Threshold} | Row describes feature and contains node ID, feature name or ID and threshold value (float) to split tree node to children| F 1 f_1 0.25|
 | C ${Node ID} {Class} | Row describes node class and contains node ID and class of leaf (for leafes) or class of feature (for inner nodes)| C 1 NonIBD |
 | S ${Fetaure ID} {Sequence} | Row describe one nucleotide sequence of featuere and contains feature ID or name and one nucleotide sequence| S 1 GGAGCG |
-
-All data should be separate by tabulation ("\t"). Every rows should start with one of special symbols: N, F, C or S.
 
 Some rules:
 * Every tree node should have only one row with prefix "N" and "C" in input file.
