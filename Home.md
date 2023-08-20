@@ -64,7 +64,21 @@ You should fit and choose filter settings and click on the "Draw graph" button t
 ### 
 
 ## A multitude of decision trees visualization
-This features allows to visualize RandomForest, AdaBoost or Gradient Boosted Decision Trees. 
+This features allows to visualize RandomForest, AdaBoost or Gradient Boosted Decision Trees. If you use Decision Trees models based on features extracted from metagenomic dataset (for example, features extracted by [MetaFX](https://github.com/ctlab/metafx)), then it is possible to visualize Forest model due BandageNG. Also this implemetation of BandageNG support mapping features used in decision trees on the part of contigs in De Bruijn graph. To synchronized forest model and De Bruijn graph you should click on the "Map features to De Bruijn graph" button.
+
+![otchet_2_11](https://github.com/ctlab/BandageNG/assets/26687347/f8b2b49d-5d72-42d9-9d09-1d9af95020da)
+
+This implemenation allow to visualize notes for every tree nodes: node ID, Class or custom notes. Choosing one node from forest all information (ID, Split rule description, class (of feature or class of leaf) and set of nucleotide sequences) was visualized.
+ 
+![otchet_2_13](https://github.com/ctlab/BandageNG/assets/26687347/4419992d-e8d5-4494-a6ee-3d1597006d8a)
+
+This implemenation allow to choose one of colour schema: 
+1. uniform colour - all tree nodes have one uniform  colour
+2. class colour - tree nodes coloured according with their class. Node with one class have same colour and nodes with different classes have defiierent colour.
+3. BLAST hits (solid) - could be use only after mapping features to De Bruijn graph. Coloured tree nodes and part of contigs matched ont the nodes in random coloured.
+4. BLAST hits (class colours) - could be use only after mapping features to De Bruijn graph. Coloured tree nodes and part of contigs matched on the nodes acccourding with tree node class.
+
+![otchet_2_4](https://github.com/ctlab/BandageNG/assets/26687347/e79b47d8-8f8b-4b41-9755-e392e83d3980)
 
 To visualize ML model need to load txt file in special format that is descriped below. You can write TXT file themself or you can use [build_model_for_bandage.py](https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/build_model_for_bandage.py) script to generate input file. 
 To run script you should fit parameters: --source-dir, --res-file, --model-file
