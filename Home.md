@@ -139,4 +139,27 @@ This implementation allows to select one of the colour schemas:
 
 ![otchet_2_4](https://github.com/ctlab/BandageNG/assets/26687347/e79b47d8-8f8b-4b41-9755-e392e83d3980)
 
+### Multigraph mode
+
+This implementation allows visualizing many de Bruijn graphs (from different files) on one screen.
+
+#### Load many graphs
+To load multigraphs in Bandage you need to choose "Load graphs from dir" item in menu "File". All graph's files from selected directpry will be loaded recursively. Fasta files will be not loaded.
+
+![image](https://github.com/ctlab/BandageNG/assets/26687347/6e4b8b61-607f-4832-9649-4130515effe9)
+
+#### Draw multigraph
+
+To draw de Bruijn graphs you should click on the "Draw graph" button after loading graphs. All graphs will be drawing on the one screen. Every graph will be signed along the path in the folder.
+The different graphs can contain nodes with the same names, so a prefix with the graph identifiсation is added to the name of all nodes. Every graph has random ID. Also new names of nodes can be used in gfa or fasta files generated in BandageNG app to save selected part of graphs. 
+
+![image](https://github.com/ctlab/BandageNG/assets/26687347/916979f9-5ce2-4c66-b8ad-276154691db1)
+
+#### CSV data
+* CSV data will be loaded with multygraph if name of csv file is equal with name of graph. For example, if in the folder A there are three files: graph_1.gfa, graph_2.gfa and graph_2.csv then csv metadata will be applied to graph_2.
+* Also you can loaded one CSV file for all graphs, but in this case all nodes in all graphs should be unique.
+
+CSV metadata can be used to visualize taxonomy of graphs.
+
+![image](https://github.com/ctlab/BandageNG/assets/26687347/478ce697-4c7f-4762-8817-d6bbf491bb27)
 
