@@ -156,10 +156,24 @@ The different graphs can contain nodes with the same names, so a prefix with the
 ![image](https://github.com/ctlab/BandageNG/assets/26687347/916979f9-5ce2-4c66-b8ad-276154691db1)
 
 #### CSV data
-* CSV data will be loaded with multygraph if name of csv file is equal with name of graph. For example, if in the folder A there are three files: graph_1.gfa, graph_2.gfa and graph_2.csv then csv metadata will be applied to graph_2.
-* Also you can loaded one CSV file for all graphs, but in this case all nodes in all graphs should be unique.
 
-CSV metadata can be used to visualize taxonomy of graphs.
+CSV metadata can be used to visualize taxonomy of graphs. In this case you can use CSV table with columns: Superkingdom, Phylum, Class, Order, Family, Genus, Species, Serotype and Strains. This table can be filled by data from [kraken2](https://github.com/DerrickWood/kraken2/wiki/Manual) output.
+To do it you should:
+1) run taxonomy classification by kraken2 with names in output
+```shell
+kraken2 --thread 8 --use-names --db ./kraken2/k2_standart --use-names ./components.seq.fasta > kraken_class.txt
+```
+2) transform output from kraken2 to CSV file by python script (tax_to_csv.py)[https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/tax_to_csv.py]. To run this script you should use python3 and ete3 (pip install ete3) library:
+```shell
+py tax_to_csv.py --class-file=kraken_class.txt --res-file=graph.csv
+```
+**Load CSV data (Single graph):**
+
+To load CSV data you need to choose "Load CSV data" item in menu "File".
+
+**Load CSV data (Multiple graphs):**
+* CSV data will be loaded with multiple graphs if name of csv file is equal with name of graph. For example, if in the folder A there are three files: graph_1.gfa, graph_2.gfa and graph_2.csv then csv metadata will be applied to graph_2.
+* Also you can loaded one CSV file for all graphs, but in this case all nodes in all graphs should be unique. To do it you should choose point "Load CSV data" in menu "File".
 
 ![image](https://github.com/ctlab/BandageNG/assets/26687347/478ce697-4c7f-4762-8817-d6bbf491bb27)
 
