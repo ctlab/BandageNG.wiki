@@ -155,7 +155,7 @@ The different graphs can contain nodes with the same names, so a prefix with the
 
 ![image](https://github.com/ctlab/BandageNG/assets/26687347/916979f9-5ce2-4c66-b8ad-276154691db1)
 
-#### CSV data
+### CSV data
 
 CSV metadata can be used to visualize taxonomy of graphs. In this case you can use CSV table with columns: Superkingdom, Phylum, Class, Order, Family, Genus, Species, Serotype and Strains. This table can be filled by data from [kraken2](https://github.com/DerrickWood/kraken2/wiki/Manual) output.
 To do it you should:
