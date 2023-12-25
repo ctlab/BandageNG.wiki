@@ -162,7 +162,7 @@ CSV metadata can be used to visualize taxonomic annotation of graph nodes. In th
 Perform the following steps:
 1) Run taxonomy classification by Kraken2 with names in output.
 ```shell
-kraken2 --thread 8 --use-names --db ./kraken2/k2_standart --use-names ./components.seq.fasta > kraken_class.txt
+kraken2 --threads 8 --use-names --db ./kraken2/k2_standart ./components.seq.fasta > kraken_class.txt
 ```
 2) Transform output from kraken2 to CSV file by custom python script [tax_to_csv.py](https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/tax_to_csv.py). To run this script you should use python3 and ete3 (`pip install ete3`) library:
 ```shell
