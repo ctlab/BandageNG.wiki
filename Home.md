@@ -141,29 +141,30 @@ This implementation allows to select one of the colour schemas:
 
 ### Multigraph mode
 
-This implementation allows visualizing many de Bruijn graphs (from different files) on one screen.
+This implementation allows visualisation of several de Bruijn graphs (from different files) on one screen simultaneously.
 
 #### Load many graphs
-To load multigraphs in Bandage you need to choose "Load graphs from dir" item in menu "File". All graph's files from selected directpry will be loaded recursively. Fasta files will be not loaded.
+To load multiple graphs in Bandage you need to choose "Load graphs from dir" item in menu "File". All graph's files from selected directory will be loaded recursively. Only files with `*.gfa` and `*.fastg` extensions will be added.
 
 ![image](https://github.com/ctlab/BandageNG/assets/26687347/6e4b8b61-607f-4832-9649-4130515effe9)
 
 #### Draw multigraph
 
-To draw de Bruijn graphs you should click on the "Draw graph" button after loading graphs. All graphs will be drawing on the one screen. Every graph will be signed along the path in the folder.
-The different graphs can contain nodes with the same names, so a prefix with the graph identifiсation is added to the name of all nodes. Every graph has random ID. Also new names of nodes can be used in gfa or fasta files generated in BandageNG app to save selected part of graphs. 
+To draw de Bruijn graphs you should click on the "Draw graph" button after loading graphs. All graphs will be presented on the one screen. Every graph will be named using its relative path in the folder.
+The different graphs can contain nodes with the same names, so a prefix with the graph ID is added to the name of all nodes. Every graph has random unique ID. Also new names of nodes can be used in gfa or fasta files generated in BandageNG app to save selected part of graphs. 
 
 ![image](https://github.com/ctlab/BandageNG/assets/26687347/916979f9-5ce2-4c66-b8ad-276154691db1)
 
 ### CSV data
 
-CSV metadata can be used to visualize taxonomy of graphs. In this case you can use CSV table with columns: Superkingdom, Phylum, Class, Order, Family, Genus, Species, Serotype and Strains. This table can be filled by data from [kraken2](https://github.com/DerrickWood/kraken2/wiki/Manual) output.
-To do it you should:
-1) run taxonomy classification by kraken2 with names in output
+CSV metadata can be used to visualize taxonomic annotation of graph nodes. In this case you can use CSV table with columns: Superkingdom, Phylum, Class, Order, Family, Genus, Species, Serotype and Strains. This table can be filled with annotation data from [Kraken2](https://github.com/DerrickWood/kraken2/wiki/Manual) output.
+
+Perform the following steps:
+1) Run taxonomy classification by Kraken2 with names in output.
 ```shell
 kraken2 --thread 8 --use-names --db ./kraken2/k2_standart --use-names ./components.seq.fasta > kraken_class.txt
 ```
-2) transform output from kraken2 to CSV file by python script (tax_to_csv.py)[https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/tax_to_csv.py]. To run this script you should use python3 and ete3 (pip install ete3) library:
+2) Transform output from kraken2 to CSV file by custom python script [tax_to_csv.py](https://github.com/ctlab/metafx/blob/master/bin/metafx-scripts/tax_to_csv.py). To run this script you should use python3 and ete3 (`pip install ete3`) library:
 ```shell
 py tax_to_csv.py --class-file=kraken_class.txt --res-file=graph.csv
 ```
@@ -172,7 +173,7 @@ py tax_to_csv.py --class-file=kraken_class.txt --res-file=graph.csv
 To load CSV data you need to choose "Load CSV data" item in menu "File".
 
 **Load CSV data (Multiple graphs):**
-* CSV data will be loaded with multiple graphs if name of csv file is equal with name of graph. For example, if in the folder A there are three files: graph_1.gfa, graph_2.gfa and graph_2.csv then csv metadata will be applied to graph_2.
+* CSV data will be loaded automatically with multiple graphs if name of csv file is equal with name of graph. For example, if in the folder A there are three files: graph_1.gfa, graph_2.gfa and graph_2.csv then csv metadata will be applied to graph_2.
 * Also you can loaded one CSV file for all graphs, but in this case all nodes in all graphs should be unique. To do it you should choose point "Load CSV data" in menu "File".
 
 ![image](https://github.com/ctlab/BandageNG/assets/26687347/478ce697-4c7f-4762-8817-d6bbf491bb27)
